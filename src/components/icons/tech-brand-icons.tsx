@@ -1,5 +1,6 @@
 import type { SVGProps } from "react";
 import { VscVscode } from "react-icons/vsc";
+import { SiClaude } from "react-icons/si";
 import { cn } from "@/lib/utils";
 
 type IconProps = SVGProps<SVGSVGElement>;
@@ -78,6 +79,11 @@ export function AntigravityIcon({ className }: { className?: string }) {
   );
 }
 
+/** Claude Code — Claude mark via react-icons, tinted brand orange. */
+export function ClaudeCodeIcon({ className, ...props }: IconProps) {
+  return <SiClaude className={className} style={{ color: "#D97757" }} {...props} />;
+}
+
 export function getEditorIcon(editor: string) {
   switch (editor) {
     case "Cursor":
@@ -86,6 +92,8 @@ export function getEditorIcon(editor: string) {
       return VSCodeIcon;
     case "Antigravity":
       return AntigravityIcon;
+    case "Claude Code":
+      return ClaudeCodeIcon;
     default:
       return null;
   }

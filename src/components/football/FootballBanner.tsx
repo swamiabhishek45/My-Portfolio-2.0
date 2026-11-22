@@ -168,7 +168,7 @@ export function FootballBanner({ className = "", children }: { className?: strin
           className="absolute bottom-2 right-2 flex items-center gap-2 rounded-md border border-orange-300/60 bg-orange-500 px-3 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-widest text-orange-950 shadow-sm transition-colors hover:bg-orange-400"
           aria-label="Play football against Ronaldo"
         >
-          Play me
+          Play
         </button>
       </div>
 

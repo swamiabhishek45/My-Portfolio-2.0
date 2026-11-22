@@ -163,25 +163,12 @@ export default function Header() {
                     <span className="truncate">{editor ?? "your IDE"}</span>
                     {activeTimeText}
                   </>
-                ) : editor ? (
-                  <>
-                    <span className="shrink-0">Last active in</span>
-                    {EditorIcon ? (
-                      <EditorIcon
-                        className="h-3.5 w-3.5 shrink-0 text-neutral-800 dark:text-neutral-200"
-                        aria-hidden
-                      />
-                    ) : null}
-                    <span className="truncate font-medium text-neutral-800 dark:text-neutral-200">
-                      {editor}
-                    </span>
-                    {activeTimeText}
-                  </>
+                ) : liveActiveToday && liveActiveToday !== "0 mins" ? (
+                  <span className="truncate">
+                    Idle · <span className="font-medium text-neutral-800 dark:text-neutral-200">{liveActiveToday}</span> active today
+                  </span>
                 ) : (
-                  <>
-                    <span>Idle · Reading books</span>
-                    {activeTimeText}
-                  </>
+                  <span>Idle · Reading books</span>
                 )}
               </span>
             </div>
