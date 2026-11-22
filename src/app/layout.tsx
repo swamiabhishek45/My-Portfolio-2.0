@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { ThemeProvider } from "@/components/theme-provider";
 import { WordsPreloaderGate } from "@/components/words-preloader";
 import { Analytics } from "@vercel/analytics/next";
+import Script from "next/script";
 import { GeistPixelGrid, GeistPixelSquare } from "geist/font/pixel";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { AgentFab } from "@/components/agent/agent-fab";
@@ -54,6 +55,9 @@ export default function RootLayout({
               {/* </WordsPreloaderGate> */}
             </TooltipProvider>
           </ThemeProvider>
+          {/* Swarm Cursors: "Rebuild this page" button (Alt+Shift+S or ?swarm also work).
+              Effect by Joel Califa — https://califa.github.io/swarm-site/ */}
+          <Script src="/swarm-cursors.js" strategy="afterInteractive" data-trigger="button" data-position="bottom-right" />
         </body>
       </html>
     </>
