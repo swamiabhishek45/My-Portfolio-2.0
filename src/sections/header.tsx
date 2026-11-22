@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, useRef } from "react";
-import Image from "next/image";
+import { FootballBanner } from "@/components/football/FootballBanner";
 import ScannerAvatar from "@/components/ui/scanner-avatar";
 import {
   useLiveActiveTimeToday,
@@ -73,33 +73,13 @@ export default function Header() {
   return (
     <section className="border border-dotted border-neutral-300 dark:border-neutral-800/80 rounded-2xl bg-neutral-50/20 dark:bg-neutral-900/20 relative overflow-hidden transition-colors duration-200 flex flex-col">
       {/* Top Panoramic Hero Banner */}
-      <div className="relative w-full h-40 sm:h-48 overflow-hidden border-b border-dotted border-neutral-300 dark:border-neutral-800/80 group">
-        <Image
-          src="/day-banner.png"
-          alt=""
-          aria-hidden
-          fill
-          priority
-          sizes="(max-width: 640px) 100vw, 672px"
-          quality={75}
-          className="object-cover object-center brightness-95 filter transition-transform duration-700 group-hover:scale-105 dark:hidden"
-        />
-        <Image
-          src="/night-banner.png"
-          alt=""
-          aria-hidden
-          fill
-          priority
-          sizes="(max-width: 640px) 100vw, 672px"
-          quality={75}
-          className="hidden object-cover object-center brightness-90 filter transition-transform duration-700 group-hover:scale-105 dark:block"
-        />
-        {/* Pixel Art Overlay Clock at Bottom Right */}
-        <div className="absolute bottom-3 right-3 bg-black/60 backdrop-blur-md px-2.5 py-1 rounded border border-neutral-700/50 text-xs font-mono text-neutral-300 shadow-sm flex items-center gap-1.5 select-none z-10">
+      <FootballBanner className="w-full h-40 sm:h-48 border-b border-dotted border-neutral-300 dark:border-neutral-800/80">
+        {/* Pixel Art Overlay Clock at Top Right */}
+        <div className="pointer-events-none absolute top-2 right-2 bg-black/60 backdrop-blur-md px-2 py-0.5 rounded border border-neutral-700/50 text-[10px] sm:text-xs font-mono text-neutral-300 shadow-sm flex items-center gap-1.5 select-none z-10">
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" aria-hidden />
           <span>{currentTime || "16:50:55"}</span>
         </div>
-      </div>
+      </FootballBanner>
 
       {/* Main Profile Info */}
       <div className="p-4 sm:p-6 flex flex-col gap-4 sm:gap-5">
