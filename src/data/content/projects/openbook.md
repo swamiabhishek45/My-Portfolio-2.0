@@ -1,7 +1,7 @@
 ---
 name: OpenBook
 slug: openbook
-image: /projects/openbook.png
+image: /projects/shots/openbook.png
 live: https://openbook.swamiabhishek45.online/
 github: https://github.com/swamiabhishek45/OpenBook
 category: GenAI

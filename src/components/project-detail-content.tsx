@@ -10,8 +10,7 @@ import { SectionHeading } from "@/components/section-heading";
 
 // One quiet mat from the neutral ramp. A small tone shift inside a single
 // neutral, so the screenshot is the only colour in the card.
-const SCREENSHOT_MAT =
-  "bg-gradient-to-b from-neutral-100 to-neutral-200/70 dark:from-neutral-900 dark:to-neutral-950";
+const SCREENSHOT_MAT = "bg-neutral-200/70 dark:bg-neutral-900";
 
 function DetailSection({
   title,
@@ -74,11 +73,11 @@ export function ProjectDetailContent({ project }: { project: Project }) {
           <DottedGridSection id="project-hero" className="px-2 py-2 sm:px-3">
             <div
               className={cn(
-                "overflow-hidden rounded-2xl border border-dotted border-neutral-300/80 p-2 dark:border-neutral-800/80",
+                "relative aspect-[16/10] overflow-hidden rounded-2xl border border-dotted border-neutral-300/80 dark:border-neutral-800/80",
                 SCREENSHOT_MAT
               )}
             >
-              <div className="relative aspect-[16/10] overflow-hidden rounded-lg border border-black/10 bg-neutral-950 shadow-[0_10px_30px_-20px_rgba(0,0,0,0.6)] dark:border-white/10">
+              <div className="absolute left-[7%] top-[9%] h-full w-full overflow-hidden rounded-tl-xl border-l border-t border-black/10 bg-neutral-950 shadow-[0_12px_36px_-14px_rgba(0,0,0,0.5)] dark:border-white/15">
                 {project.src ? (
                   <Image
                     src={project.src}
@@ -86,7 +85,7 @@ export function ProjectDetailContent({ project }: { project: Project }) {
                     fill
                     sizes="(max-width: 672px) 100vw, 672px"
                     quality={75}
-                    className="object-cover object-top"
+                    className="object-cover object-left-top"
                     priority
                   />
                 ) : null}

@@ -1,7 +1,7 @@
 ---
 name: Pollution Pulse
 slug: pollution-pulse
-image: /pollution-pulse.png
+image: /projects/shots/pollution-pulse.png
 live: https://pollution-pulse.vercel.app/
 github: https://github.com/swamiabhishek45/pollution-pulse2
 category: Full Stack

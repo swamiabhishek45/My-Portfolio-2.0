@@ -1,7 +1,7 @@
 ---
 name: SplitX
 slug: splitx
-image: /projects/splitx.png
+image: /projects/shots/splitx.png
 live: https://splitx.swamiabhishek45.online/
 github: https://github.com/swamiabhishek45/SplitX
 category: Web App

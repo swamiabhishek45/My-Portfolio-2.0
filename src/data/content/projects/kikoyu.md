@@ -1,7 +1,7 @@
 ---
 name: Kikoyu
 slug: kikoyu
-image: /projects/kikoyu.png
+image: /projects/shots/kikoyu.png
 live: https://kikoyu.swamiabhishek45.online/
 github: https://github.com/swamiabhishek45/Kikoyu-Agent-SDK
 category: Agent SDK

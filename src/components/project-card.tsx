@@ -13,8 +13,7 @@ import {
 import { GithubIcon, type GithubIconHandle } from "@/components/ui/github";
 // One quiet mat from the neutral ramp. A small tone shift inside a single
 // neutral, so the screenshot is the only colour in the card.
-const SCREENSHOT_MAT =
-  "bg-gradient-to-b from-neutral-100 to-neutral-200/70 dark:from-neutral-900 dark:to-neutral-950";
+const SCREENSHOT_MAT = "bg-neutral-200/70 dark:bg-neutral-900";
 
 function ProjectLinkIcon({
   href,
@@ -64,20 +63,22 @@ export function ProjectCard({
       <div
         className="relative z-[1] pointer-events-none"
       >
+      {/* Same solid mat for every project; the screenshot sits inset from the
+          top-left and runs off the bottom-right corner. */}
       <div
         className={cn(
-          "relative overflow-hidden rounded-lg p-2",
+          "relative aspect-[16/11] overflow-hidden rounded-lg",
           SCREENSHOT_MAT
         )}
       >
-        <div className="relative aspect-[16/11] overflow-hidden rounded-sm border border-black/10 bg-neutral-950 shadow-[0_8px_24px_-16px_rgba(0,0,0,0.5)] dark:border-white/10">
+        <div className="absolute left-[9%] top-[11%] h-full w-full overflow-hidden rounded-tl-lg border-l border-t border-black/10 bg-neutral-950 shadow-[0_10px_30px_-12px_rgba(0,0,0,0.45)] transition-transform duration-500 ease-out group-hover:-translate-x-1.5 group-hover:-translate-y-1.5 dark:border-white/15">
           <Image
             src={project.src}
             alt={project.name}
             fill
-            sizes="(max-width: 640px) 100vw, 320px"
-            quality={75}
-            className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
+            sizes="(max-width: 640px) 100vw, 360px"
+            quality={80}
+            className="object-cover object-left-top"
             priority={project.order <= 1}
             loading={project.order <= 1 ? undefined : "lazy"}
           />
