@@ -5,7 +5,7 @@ do_not_expose: false
 
 # Portfolio projects (featured)
 
-Full priority list: `github-project-priorities.md`. Use `get_project` for site-listed projects (Kikoyu, OpenBook, SplitX, Pollution Pulse, etc.).
+Full priority list: `github-project-priorities.md`. Use `get_project` for site-listed projects (Kikoyu, OpenBook, Postly, SplitX, Pollution Pulse, etc.).
 
 ## OpenBook (flagship GenAI)
 
@@ -14,6 +14,10 @@ AI-powered research and study: PDFs, websites, YouTube, RAG, vector search, LLM 
 ## Kikoyu Agent SDK
 
 TypeScript SDK for agents: tools, handoffs, context, memory, orchestration.
+
+## Postly
+
+AI LinkedIn writer (postly.swamiabhishek45.online): three honest drafts from your own notes, carousel builder with eight looks, scheduling calendar, LinkedIn sign-in. Next.js, Vercel AI SDK, Clerk, Supabase.
 
 ## ChaiGPT
 
