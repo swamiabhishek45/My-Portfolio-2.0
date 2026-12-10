@@ -15,7 +15,7 @@ export const socialLinks: SocialLink[] = [
   { name: "LeetCode", link: "https://leetcode.com/swamiabhishek45", icon: SiLeetcode },
   {
     name: "Resume",
-    link: "https://drive.google.com/file/d/1hoPfDhqXQQ0uPzXmZycsqhKg3AUKryZk/view?usp=sharing",
+    link: "https://drive.google.com/file/d/1DxrfkciWikEVj0Za8qI8AxJAn24A51BB/view?usp=sharing",
     icon: FaFilePdf,
   },
 ];
