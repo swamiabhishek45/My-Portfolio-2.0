@@ -2,6 +2,7 @@
 name: Kikoyu
 slug: kikoyu
 image: /projects/shots/kikoyu.png
+background: /projects/kikoyu-bg.png
 live: https://kikoyu.swamiabhishek45.online/
 github: https://github.com/swamiabhishek45/Kikoyu-Agent-SDK
 category: Agent SDK

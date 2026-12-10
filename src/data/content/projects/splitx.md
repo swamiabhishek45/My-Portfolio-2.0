@@ -2,6 +2,7 @@
 name: SplitX
 slug: splitx
 image: /projects/shots/splitx.png
+background: /projects/splitx-bg.png
 live: https://splitx.swamiabhishek45.online/
 github: https://github.com/swamiabhishek45/SplitX
 category: Web App

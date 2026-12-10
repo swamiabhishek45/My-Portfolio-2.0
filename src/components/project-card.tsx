@@ -71,6 +71,17 @@ export function ProjectCard({
           SCREENSHOT_MAT
         )}
       >
+        {project.background ? (
+          <Image
+            src={project.background}
+            alt=""
+            aria-hidden
+            fill
+            sizes="(max-width: 640px) 100vw, 360px"
+            quality={60}
+            className="object-cover"
+          />
+        ) : null}
         <div className="absolute left-[9%] top-[11%] h-full w-full overflow-hidden rounded-tl-lg border-l border-t border-black/10 bg-neutral-950 shadow-[0_10px_30px_-12px_rgba(0,0,0,0.45)] transition-transform duration-500 ease-out group-hover:-translate-x-1.5 group-hover:-translate-y-1.5 dark:border-white/15">
           <Image
             src={project.src}

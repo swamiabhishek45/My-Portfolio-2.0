@@ -77,6 +77,17 @@ export function ProjectDetailContent({ project }: { project: Project }) {
                 SCREENSHOT_MAT
               )}
             >
+              {project.background ? (
+                <Image
+                  src={project.background}
+                  alt=""
+                  aria-hidden
+                  fill
+                  sizes="(max-width: 672px) 100vw, 672px"
+                  quality={60}
+                  className="object-cover"
+                />
+              ) : null}
               <div className="absolute left-[7%] top-[9%] h-full w-full overflow-hidden rounded-tl-xl border-l border-t border-black/10 bg-neutral-950 shadow-[0_12px_36px_-14px_rgba(0,0,0,0.5)] dark:border-white/15">
                 {project.src ? (
                   <Image

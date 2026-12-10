@@ -2,6 +2,7 @@
 name: Postly
 slug: postly
 image: /projects/shots/postly.png
+background: /projects/postly-bg.png
 live: https://postly.swamiabhishek45.online/
 github: https://github.com/swamiabhishek45/Postly
 category: GenAI

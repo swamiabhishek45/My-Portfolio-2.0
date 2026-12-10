@@ -13,6 +13,7 @@ export interface Project {
   slug: string;
   name: string;
   src: string;
+  background?: string;
   github: string;
   live: string;
   shortDescription: string;
@@ -30,6 +31,7 @@ type Frontmatter = {
   name?: string;
   slug?: string;
   image?: string;
+  background?: string;
   live?: string;
   github?: string;
   category?: string;
@@ -102,6 +104,7 @@ function parseProjectFile(filePath: string): Project {
     slug,
     name: data.name ?? slug,
     src: data.image ?? "",
+    background: data.background,
     live: data.live ?? "",
     github: data.github ?? "",
     shortDescription: data.excerpt ?? content.split("\n\n")[0] ?? "",
