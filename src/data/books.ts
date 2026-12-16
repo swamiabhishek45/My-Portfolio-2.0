@@ -15,9 +15,25 @@ export interface Book {
   excerpt: string;
   /** Fallback spine/cover tint when the cover image fails to load. */
   accent: string;
+  /** Optional URL opened in a new tab when the book is clicked. */
+  link?: string;
 }
 
 export const books: Book[] = [
+  {
+    slug: "inference-engineering",
+    title: "Inference Engineering",
+    author: "Philip Kiely",
+    cover: "/books/inference-engineering.png",
+    year: "2025",
+    status: "Reading",
+    rating: 5,
+    note: "AI Engineering · Inference",
+    excerpt:
+      "Serving models fast and cheap is its own discipline: batching, caching, quantization and the hardware underneath.",
+    accent: "#16a34a",
+    link: "https://drive.google.com/file/d/1S9xDrck3BgHUnLdft5fBDgzuREOQ3WuD/view?usp=sharing",
+  },
   {
     slug: "steve-jobs",
     title: "Steve Jobs",

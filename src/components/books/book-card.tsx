@@ -36,6 +36,11 @@ export function BookCard({ book }: { book: Book }) {
         onFocus={() => setOpen(true)}
         onBlur={close}
         onClick={() => {
+          // Desktop: click opens the link. Touch: first tap opens the book, second tap follows the link.
+          if (book.link && (canHover() || open)) {
+            window.open(book.link, "_blank", "noopener,noreferrer");
+            return;
+          }
           if (!canHover()) setOpen((value) => !value);
         }}
         className="book-scene block aspect-2/3 w-full cursor-pointer rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-4 focus-visible:ring-offset-black"
