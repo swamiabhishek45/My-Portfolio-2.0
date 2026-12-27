@@ -5,6 +5,7 @@ import {
   Button as BaseButton,
   buttonVariants,
 } from "@/components/ui/button";
+import { unlockAudioContext } from "@/lib/engine";
 import { useSensoryUI } from "@/lib/provider";
 import type { SoundRole } from "@/lib/sound-roles";
 
@@ -19,13 +20,22 @@ const Button = React.forwardRef<
     volume?: number;
   }
 >(function SensoryButton(
-  { sound, volume, onClick, ...props },
+  { sound, volume, onClick, onPointerDown, ...props },
   ref
 ) {
   const { playSound } = useSensoryUI();
 
+  const handlePointerDown = React.useCallback(
+    (e: React.PointerEvent<HTMLButtonElement>) => {
+      unlockAudioContext();
+      onPointerDown?.(e);
+    },
+    [onPointerDown]
+  );
+
   const handleClick = React.useCallback(
     (e: React.MouseEvent<HTMLButtonElement>) => {
+      unlockAudioContext();
       if (sound !== false)
         void playSound(sound ?? DEFAULT_BUTTON_SOUND, { volume });
       onClick?.(e);
@@ -33,7 +43,14 @@ const Button = React.forwardRef<
     [sound, volume, playSound, onClick]
   );
 
-  return <BaseButton ref={ref} onClick={handleClick} {...props} />;
+  return (
+    <BaseButton
+      ref={ref}
+      {...props}
+      onPointerDown={handlePointerDown}
+      onClick={handleClick}
+    />
+  );
 });
 
 export { Button, buttonVariants };
