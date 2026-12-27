@@ -4,6 +4,7 @@ import * as React from "react";
 import {
   closeAudioContext,
   playSound as enginePlaySound,
+  unlockAudioContext,
   type PlaySoundOptions,
   type SoundPlayback,
 } from "./engine";
@@ -136,6 +137,8 @@ export function SensoryUIProvider({
       if (typeof window === "undefined") return null;
       if (!shouldPlay) return null;
 
+      unlockAudioContext();
+
       const finalVolume = (options.volume ?? 1) * config.volume;
 
       // Detect raw URLs / data-URIs passed via usePlaySound and bypass
@@ -161,6 +164,32 @@ export function SensoryUIProvider({
     },
     [shouldPlay, config]
   );
+
+  // Unlock Web Audio on first user gesture (required on many mobile / prod builds).
+  React.useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    const unlock = () => {
+      unlockAudioContext();
+    };
+    const opts: AddEventListenerOptions = { capture: true, passive: true };
+
+    window.addEventListener("pointerdown", unlock, opts);
+    window.addEventListener("touchstart", unlock, opts);
+    window.addEventListener("keydown", unlock, opts);
+
+    const onVisibility = () => {
+      if (!document.hidden) unlockAudioContext();
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+
+    return () => {
+      window.removeEventListener("pointerdown", unlock, opts);
+      window.removeEventListener("touchstart", unlock, opts);
+      window.removeEventListener("keydown", unlock, opts);
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, []);
 
   // Clean up the AudioContext on unmount in development to avoid stale state
   // across HMR reloads.

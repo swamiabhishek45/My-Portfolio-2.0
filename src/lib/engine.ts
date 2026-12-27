@@ -1,3 +1,5 @@
+type WebkitWindow = Window & { webkitAudioContext?: typeof AudioContext };
+
 let audioContext: AudioContext | null = null;
 const bufferCache = new Map<string, AudioBuffer>();
 
@@ -5,18 +7,41 @@ const bufferCache = new Map<string, AudioBuffer>();
  *  previous sound, preventing overlapping audio when users spam-click. */
 let activePlayback: SoundPlayback | null = null;
 
-export function getAudioContext(): AudioContext {
-  // If the cached context was closed (e.g. after `closeAudioContext()` or a
-  // browser-initiated close), recreate it so playback can recover.
+function getAudioContextConstructor(): typeof AudioContext | null {
+  if (typeof window === "undefined") return null;
+  return window.AudioContext ?? (window as WebkitWindow).webkitAudioContext ?? null;
+}
+
+/**
+ * Create or resume the shared AudioContext. Call synchronously from a user
+ * gesture (pointer / key / touch) so playback works in production browsers.
+ */
+export function unlockAudioContext(): AudioContext | null {
+  const AudioCtx = getAudioContextConstructor();
+  if (!AudioCtx) return null;
+
   if (audioContext?.state === "closed") {
     audioContext = null;
-    // Buffers decoded on the old context are no longer usable.
     bufferCache.clear();
   }
+
   if (!audioContext) {
-    audioContext = new AudioContext();
+    audioContext = new AudioCtx();
   }
+
+  if (audioContext.state === "suspended") {
+    void audioContext.resume();
+  }
+
   return audioContext;
+}
+
+export function getAudioContext(): AudioContext {
+  const ctx = unlockAudioContext();
+  if (!ctx) {
+    throw new Error("[sensory-ui] Web Audio API is not available");
+  }
+  return ctx;
 }
 
 // ---------------------------------------------------------------------------
@@ -114,11 +139,18 @@ export async function playSound(
 
   const ctx = getAudioContext();
 
-  // Resume if suspended (autoplay policy) or interrupted (Safari phone-call/tab-switch).
-  // getAudioContext() guarantees the context is never "closed", so checking
-  // for "running" is sufficient.
+  // Resume if still suspended after the synchronous unlock (some browsers need await).
   if (ctx.state !== "running") {
-    await ctx.resume();
+    try {
+      await ctx.resume();
+    } catch {
+      // Ignore — next gesture will unlock again.
+    }
+  }
+  if (ctx.state !== "running") {
+    return {
+      stop: () => {},
+    };
   }
 
   // Cancel the previously playing sound to prevent overlapping audio
