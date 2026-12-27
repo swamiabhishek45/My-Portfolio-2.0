@@ -7,6 +7,7 @@ live: https://pollution-pulse.vercel.app/
 github: https://github.com/swamiabhishek45/pollution-pulse2
 category: Full Stack
 order: 3
+year: 2026
 tagline: Pick a route with cleaner air
 gradient: sky
 tech:

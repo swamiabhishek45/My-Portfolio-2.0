@@ -7,6 +7,7 @@ live: https://postly.swamiabhishek45.online/
 github: https://github.com/swamiabhishek45/Postly
 category: GenAI
 order: 5
+year: 2026
 tagline: Honest LinkedIn posts, carousels and scheduling
 gradient: sky
 tech:

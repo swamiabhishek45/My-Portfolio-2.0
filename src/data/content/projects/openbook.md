@@ -7,6 +7,7 @@ live: https://openbook.swamiabhishek45.online/
 github: https://github.com/swamiabhishek45/OpenBook
 category: GenAI
 order: 1
+year: 2026
 tagline: Ask questions about your own files
 gradient: lime
 tech:

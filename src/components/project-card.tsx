@@ -11,6 +11,7 @@ import {
   type ExternalLinkIconHandle,
 } from "@/components/ui/external-link";
 import { GithubIcon, type GithubIconHandle } from "@/components/ui/github";
+import { TechStackIcons } from "@/components/tech-stack-icons";
 // One quiet mat from the neutral ramp. A small tone shift inside a single
 // neutral, so the screenshot is the only colour in the card.
 const SCREENSHOT_MAT = "bg-neutral-200/70 dark:bg-neutral-900";
@@ -46,7 +47,7 @@ export function ProjectCard({
 }) {
   const githubRef = useRef<GithubIconHandle>(null);
   const liveLinkRef = useRef<ExternalLinkIconHandle>(null);  const tagline = project.tagline ?? project.category;
-  const visibleTech = project.tech.slice(0, 5);
+  const yearLabel = project.year ?? new Date().getFullYear();
 
   return (
     <article
@@ -109,12 +110,9 @@ export function ProjectCard({
             ) : null}
           </div>
 
-          <div className="flex shrink-0 items-center gap-1 pt-0.5">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-600 dark:bg-emerald-500" aria-hidden />
-            <span className="text-[11px] font-medium text-neutral-500 dark:text-neutral-400">
-              Live
-            </span>
-          </div>
+          <span className="shrink-0 pt-0.5 font-mono text-[11px] text-neutral-500 dark:text-neutral-400">
+            {yearLabel}
+          </span>
         </div>
 
         <p className="line-clamp-4 text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
@@ -122,16 +120,7 @@ export function ProjectCard({
         </p>
 
         <div className="mt-auto flex items-end justify-between gap-2 pt-0.5">
-          <div className="flex flex-wrap gap-1.5">
-            {visibleTech.map((tech) => (
-              <span
-                key={tech}
-                className="rounded border border-neutral-300 bg-neutral-100 px-2 py-0.5 text-[11px] font-medium text-neutral-700 dark:border-neutral-700 dark:bg-neutral-950 dark:text-neutral-300"
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
+          <TechStackIcons items={project.tech} max={8} />
 
           <div className="pointer-events-auto flex items-center gap-1">
             <ProjectLinkIcon href={project.live} label={`${project.name} live site`}>

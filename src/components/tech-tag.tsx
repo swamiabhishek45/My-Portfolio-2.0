@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { getTechMeta } from "@/lib/tech-meta";
+import { resolveTechMeta } from "@/lib/tech-meta";
 import { cn } from "@/lib/utils";
 
 export function TechTag({
@@ -9,7 +9,7 @@ export function TechTag({
   name: string;
   className?: string;
 }) {
-  const meta = getTechMeta(name);
+  const meta = resolveTechMeta(name);
   const Icon = meta?.icon;
 
   return (

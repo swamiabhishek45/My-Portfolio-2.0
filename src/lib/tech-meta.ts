@@ -1,5 +1,6 @@
 import type { ComponentType } from "react";
 import {
+  SiClerk,
   SiDocker,
   SiExpress,
   SiJavascript,
@@ -12,11 +13,15 @@ import {
   SiPostgresql,
   SiPrisma,
   SiReact,
+  SiSupabase,
+  SiTailwindcss,
   SiTypescript,
+  SiVercel,
   SiZod,
 } from "react-icons/si";
 import { Blocks, Bot, Cloud, Database, Package, Workflow } from "lucide-react";
 import { PineconeIcon } from "@/components/icons/tech-brand-icons";
+import { skillMarqueeRows } from "@/data/technologies";
 
 export interface TechMeta {
   icon?: ComponentType<{ className?: string }>;
@@ -55,8 +60,56 @@ const TECH_LOOKUP: Record<string, TechMeta> = {
   "agent sdk": { icon: Package, color: "#F97316" },
   llm: { icon: SiOpenai, color: "#10A37F" },
   npm: { icon: SiNpm, color: "#CB3837" },
+  "tailwind css": { icon: SiTailwindcss, color: "#06B6D4" },
+  tailwindcss: { icon: SiTailwindcss, color: "#06B6D4" },
+  clerk: { icon: SiClerk, ...mono },
+  supabase: { icon: SiSupabase, color: "#3FCF8E" },
+  "vercel ai sdk": { icon: SiVercel, ...mono },
+  "shadcn/ui": { icon: Blocks, color: "#18181B", darkColor: "#FFFFFF" },
+  shadcn: { icon: Blocks, color: "#18181B", darkColor: "#FFFFFF" },
+  motion: { icon: Workflow, color: "#7C3AED" },
+  "express.js": { icon: SiExpress, ...mono },
+};
+
+const SKILL_BY_NAME = new Map<string, TechMeta & { label: string }>();
+for (const row of skillMarqueeRows) {
+  for (const item of row.items) {
+    SKILL_BY_NAME.set(item.name.trim().toLowerCase(), {
+      icon: item.icon,
+      color: item.color,
+      darkColor: item.darkColor,
+      label: item.name,
+    });
+  }
+}
+
+const TECH_ALIASES: Record<string, string> = {
+  tailwind: "tailwind css",
+  "node.js": "nodejs",
+  nextjs: "next.js",
+  "express.js": "express",
 };
 
 export function getTechMeta(name: string): TechMeta | null {
-  return TECH_LOOKUP[name.trim().toLowerCase()] ?? null;
+  const key = name.trim().toLowerCase();
+  const resolved = TECH_ALIASES[key] ?? key;
+  return TECH_LOOKUP[resolved] ?? null;
+}
+
+export function resolveTechMeta(
+  name: string
+): (TechMeta & { label: string }) | null {
+  const key = name.trim().toLowerCase();
+  const skill = SKILL_BY_NAME.get(key);
+  if (skill) {
+    return { ...skill, label: name };
+  }
+
+  const resolved = TECH_ALIASES[key] ?? key;
+  const lookup = TECH_LOOKUP[resolved];
+  if (lookup) {
+    return { ...lookup, label: name };
+  }
+
+  return null;
 }

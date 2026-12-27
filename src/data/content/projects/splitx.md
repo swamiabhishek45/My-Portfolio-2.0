@@ -7,6 +7,7 @@ live: https://splitx.swamiabhishek45.online/
 github: https://github.com/swamiabhishek45/SplitX
 category: Web App
 order: 4
+year: 2026
 tagline: One wide photo → swipeable X post
 gradient: sky
 tech:

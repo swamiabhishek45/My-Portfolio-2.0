@@ -7,6 +7,7 @@ live: https://kikoyu.swamiabhishek45.online/
 github: https://github.com/swamiabhishek45/Kikoyu-Agent-SDK
 category: Agent SDK
 order: 2
+year: 2026
 tagline: Reliable building blocks for smart assistants
 gradient: rose
 tech:

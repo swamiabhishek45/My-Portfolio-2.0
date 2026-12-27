@@ -25,6 +25,7 @@ export interface Project {
   tagline?: string;
   gradient?: string;
   order: number;
+  year?: number;
 }
 
 type Frontmatter = {
@@ -42,6 +43,7 @@ type Frontmatter = {
   badge?: string;
   tagline?: string;
   gradient?: string;
+  year?: number;
 };
 
 function normalizeNewlines(raw: string): string {
@@ -83,8 +85,8 @@ function parseFrontmatter(raw: string): {
       continue;
     }
 
-    if (key === "order") {
-      data.order = Number(value.trim());
+    if (key === "order" || key === "year") {
+      (data as Record<string, number>)[key] = Number(value.trim());
       continue;
     }
 
@@ -116,6 +118,7 @@ function parseProjectFile(filePath: string): Project {
     tagline: data.tagline,
     gradient: data.gradient,
     order: data.order ?? 99,
+    year: data.year,
   };
 }
 

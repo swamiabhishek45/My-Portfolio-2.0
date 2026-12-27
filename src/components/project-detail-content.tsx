@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import { DottedGridSection } from "@/components/ui/dotted-grid";
 import Navbar from "@/components/navbar";
 import { SectionHeading } from "@/components/section-heading";
+import { TechStackIcons } from "@/components/tech-stack-icons";
 
 // One quiet mat from the neutral ramp. A small tone shift inside a single
 // neutral, so the screenshot is the only colour in the card.
@@ -66,7 +67,7 @@ export function ProjectDetailContent({ project }: { project: Project }) {
               </div>
             </div>
             <span className="font-mono text-xs text-neutral-500">
-              {project.category}
+              {project.year ?? project.category}
             </span>
           </DottedGridSection>
 
@@ -119,18 +120,10 @@ export function ProjectDetailContent({ project }: { project: Project }) {
             </DetailSection>
 
             {project.tech.length > 0 ? (
-              <DetailSection title="Tech stack">
-                <ul className="flex flex-wrap gap-2">
-                  {project.tech.map((item) => (
-                    <li
-                      key={item}
-                      className="rounded border border-dotted border-neutral-300 bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-800 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200"
-                    >
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </DetailSection>
+              <div>
+                <h2 className="sr-only">Tech stack</h2>
+                <TechStackIcons items={project.tech} max={24} />
+              </div>
             ) : null}
 
             <div className="flex flex-wrap gap-3 border-t border-dotted border-neutral-300 pt-4 dark:border-neutral-800">

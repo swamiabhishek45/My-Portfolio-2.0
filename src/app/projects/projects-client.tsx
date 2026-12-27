@@ -7,11 +7,15 @@ import { DottedGridSection } from "@/components/ui/dotted-grid";
 import Navbar from "@/components/navbar";
 import { SectionHeading } from "@/components/section-heading";
 import { ProjectCard } from "@/components/project-card";
+import { MiniProjectsSection } from "@/components/mini-projects-section";
+import type { MiniProject } from "@/data/mini-projects";
 
 export default function ProjectsPageClient({
   projects,
+  miniProjects,
 }: {
   projects: Project[];
+  miniProjects: MiniProject[];
 }) {
   const router = useRouter();
 
@@ -50,6 +54,10 @@ export default function ProjectsPageClient({
                 <ProjectCard key={project.slug} project={project} />
               ))}
             </div>
+          </DottedGridSection>
+
+          <DottedGridSection id="mini-projects" className="px-4 py-2 sm:px-6 sm:py-4">
+            <MiniProjectsSection projects={miniProjects} />
           </DottedGridSection>
         </div>
       </div>
