@@ -4,13 +4,14 @@ import { useCallback, useEffect, useRef, useState } from "react"
 import { Moon, Sun } from "lucide-react"
 
 import { cn } from "@/lib/utils"
+import { Button } from "@/components/ui/sensory-ui/button"
 import {
   getIsDarkTheme,
   toggleThemeWithAnimation,
 } from "@/lib/theme-toggle"
 
 interface AnimatedThemeTogglerProps
-  extends React.ComponentPropsWithoutRef<"button"> {
+  extends React.ComponentProps<typeof Button> {
   duration?: number
 }
 
@@ -53,16 +54,19 @@ export const AnimatedThemeToggler = ({
   }, [duration])
 
   return (
-    <button
+    <Button
       ref={buttonRef}
       type="button"
+      variant="ghost"
+      size="icon-sm"
       data-theme-toggle
+      sound="interaction.toggle"
       onClick={toggleTheme}
       className={cn(className)}
       {...props}
     >
       {isDark ? <Sun /> : <Moon />}
       <span className="sr-only">Toggle theme</span>
-    </button>
+    </Button>
   )
 }

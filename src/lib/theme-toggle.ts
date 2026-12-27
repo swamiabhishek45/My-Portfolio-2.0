@@ -1,7 +1,5 @@
 import { flushSync } from "react-dom";
 
-import { uiClickSound } from "@/lib/ui-click-sound";
-
 export function getIsDarkTheme(): boolean {
   return document.documentElement.classList.contains("dark");
 }
@@ -9,17 +7,10 @@ export function getIsDarkTheme(): boolean {
 export async function toggleThemeWithAnimation(options?: {
   origin?: { x: number; y: number };
   duration?: number;
-  playSound?: boolean;
 }): Promise<void> {
   if (typeof document === "undefined") return;
 
   const duration = options?.duration ?? 400;
-  const playSound = options?.playSound !== false;
-
-  if (playSound) {
-    uiClickSound.unlock();
-    uiClickSound.playPress();
-  }
 
   const isDark = getIsDarkTheme();
   const newTheme = !isDark;

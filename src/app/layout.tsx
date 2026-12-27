@@ -9,7 +9,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { AgentFab } from "@/components/agent/agent-fab";
 import { ThemeInitScript } from "@/components/theme-init-script";
 import { WalkingAvatar } from "@/components/walking-avatar";
-import { UiSoundProvider } from "@/components/ui-sound-provider";
+import { SensoryRoot } from "@/components/sensory-root";
 
 export const metadata: Metadata = {
   title: "Abhishek Swami",
@@ -48,14 +48,14 @@ export default function RootLayout({
             disableTransitionOnChange
           >
             <TooltipProvider>
-              <UiSoundProvider>
+              <SensoryRoot>
               {/* <WordsPreloaderGate> */}
                 {children}
                 {/* <WalkingAvatar /> */}
                 {/* <AgentFab /> */}
                 <Analytics />
               {/* </WordsPreloaderGate> */}
-              </UiSoundProvider>
+              </SensoryRoot>
             </TooltipProvider>
           </ThemeProvider>
           {/* Swarm Cursors: "Rebuild this page" button (Alt+Shift+S or ?swarm also work).
