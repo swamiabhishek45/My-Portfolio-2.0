@@ -1,7 +1,9 @@
 import type { ComponentType } from "react";
 import {
   SiClerk,
+  SiCloudinary,
   SiDocker,
+  SiElevenlabs,
   SiExpress,
   SiJavascript,
   SiLangchain,
@@ -12,6 +14,7 @@ import {
   SiOpenai,
   SiPostgresql,
   SiPrisma,
+  SiRazorpay,
   SiReact,
   SiSupabase,
   SiTailwindcss,
@@ -19,17 +22,23 @@ import {
   SiVercel,
   SiZod,
 } from "react-icons/si";
-import { Blocks, Bot, Cloud, Database, Package, Workflow } from "lucide-react";
-import { PineconeIcon } from "@/components/icons/tech-brand-icons";
+import { Blocks, Bot, Package, Workflow } from "lucide-react";
+import { Mem0Icon, PineconeIcon } from "@/components/icons/tech-brand-icons";
 import { skillMarqueeRows } from "@/data/technologies";
 
 export interface TechMeta {
   icon?: ComponentType<{ className?: string }>;
   color: string;
   darkColor?: string;
+  /** Force white-style marks in dark mode (hardcoded SVG fills). */
+  invertInDark?: boolean;
 }
 
-const mono = { color: "#000000", darkColor: "#FFFFFF" } as const;
+const mono = {
+  color: "#000000",
+  darkColor: "#FFFFFF",
+  invertInDark: true,
+} as const;
 
 const TECH_LOOKUP: Record<string, TechMeta> = {
   typescript: { icon: SiTypescript, color: "#3178C6" },
@@ -46,17 +55,32 @@ const TECH_LOOKUP: Record<string, TechMeta> = {
   openai: { icon: SiOpenai, color: "#10A37F" },
   inngest: { icon: Workflow, color: "#6366F1" },
   express: { icon: SiExpress, ...mono },
-  razorpay: { icon: Blocks, color: "#0C4A6E" },
-  "better auth": { icon: Blocks, color: "#18181B" },
-  prisma: { icon: SiPrisma, color: "#2D3748", darkColor: "#FFFFFF" },
+  razorpay: { icon: SiRazorpay, color: "#0C4A6E" },
+  "better auth": {
+    icon: Blocks,
+    color: "#18181B",
+    darkColor: "#FFFFFF",
+    invertInDark: true,
+  },
+  prisma: {
+    icon: SiPrisma,
+    color: "#2D3748",
+    darkColor: "#FFFFFF",
+    invertInDark: true,
+  },
   docker: { icon: SiDocker, color: "#2496ED" },
   postgresql: { icon: SiPostgresql, color: "#4169E1" },
-  cloudinary: { icon: Cloud, color: "#3448C5" },
-  pinecone: { icon: PineconeIcon, ...mono },
-  mem0: { icon: Database, color: "#F97316" },
-  elevenlabs: { icon: Bot, color: "#000000", darkColor: "#FFFFFF" },
+  cloudinary: { icon: SiCloudinary, color: "#3448C5" },
+  pinecone: { icon: PineconeIcon, color: "#000000", darkColor: "#FFFFFF" },
+  mem0: {
+    icon: Mem0Icon,
+    color: "#181818",
+    darkColor: "#FFFFFF",
+    invertInDark: true,
+  },
+  elevenlabs: { icon: SiElevenlabs, color: "#000000", darkColor: "#FFFFFF", invertInDark: true },
   zod: { icon: SiZod, color: "#3E67B1" },
-  nextra: { icon: Package, color: "#000000", darkColor: "#FFFFFF" },
+  nextra: { icon: Package, color: "#000000", darkColor: "#FFFFFF", invertInDark: true },
   "agent sdk": { icon: Package, color: "#F97316" },
   llm: { icon: SiOpenai, color: "#10A37F" },
   npm: { icon: SiNpm, color: "#CB3837" },
@@ -65,8 +89,18 @@ const TECH_LOOKUP: Record<string, TechMeta> = {
   clerk: { icon: SiClerk, ...mono },
   supabase: { icon: SiSupabase, color: "#3FCF8E" },
   "vercel ai sdk": { icon: SiVercel, ...mono },
-  "shadcn/ui": { icon: Blocks, color: "#18181B", darkColor: "#FFFFFF" },
-  shadcn: { icon: Blocks, color: "#18181B", darkColor: "#FFFFFF" },
+  "shadcn/ui": {
+    icon: Blocks,
+    color: "#18181B",
+    darkColor: "#FFFFFF",
+    invertInDark: true,
+  },
+  shadcn: {
+    icon: Blocks,
+    color: "#18181B",
+    darkColor: "#FFFFFF",
+    invertInDark: true,
+  },
   motion: { icon: Workflow, color: "#7C3AED" },
   "express.js": { icon: SiExpress, ...mono },
 };
@@ -94,6 +128,10 @@ export function getTechMeta(name: string): TechMeta | null {
   const key = name.trim().toLowerCase();
   const resolved = TECH_ALIASES[key] ?? key;
   return TECH_LOOKUP[resolved] ?? null;
+}
+
+export function shouldLightenTechIconInDark(meta: TechMeta): boolean {
+  return meta.invertInDark === true;
 }
 
 export function resolveTechMeta(

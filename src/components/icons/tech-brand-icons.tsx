@@ -109,6 +109,18 @@ export function McpIcon({ className, ...props }: IconProps) {
   );
 }
 
+/** mem0 — official mark (currentColor; light on dark via .skill-icon). */
+export function Mem0Icon({ className }: { className?: string }) {
+  return (
+    <img
+      src="/logos/mem0-mark.svg"
+      alt=""
+      aria-hidden
+      className={cn("size-full object-contain", className)}
+    />
+  );
+}
+
 export function NeonIcon({ className, ...props }: IconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="none" className={className} {...props}>

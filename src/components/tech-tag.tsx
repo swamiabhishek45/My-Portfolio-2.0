@@ -24,7 +24,7 @@ export function TechTag({
           className="skill-icon flex size-3.5 items-center justify-center"
           style={
             {
-              color: meta.color,
+              "--skill-icon-color": meta.color,
               "--skill-icon-dark": meta.darkColor ?? meta.color,
             } as CSSProperties
           }

@@ -1,7 +1,7 @@
 "use client";
 
 import type { CSSProperties } from "react";
-import { resolveTechMeta } from "@/lib/tech-meta";
+import { resolveTechMeta, shouldLightenTechIconInDark } from "@/lib/tech-meta";
 import { cn } from "@/lib/utils";
 import {
   Tooltip,
@@ -42,9 +42,7 @@ export function TechStackIcons({
       >
         {visible.map(({ name, meta }) => {
           const Icon = meta.icon!;
-          const monoOnDark =
-            meta.color.toLowerCase() === "#000000" &&
-            (meta.darkColor ?? meta.color).toLowerCase() === "#ffffff";
+          const lightenInDark = shouldLightenTechIconInDark(meta);
           return (
             <li key={name} className="leading-none">
               <Tooltip>
@@ -52,19 +50,19 @@ export function TechStackIcons({
                   <button
                     type="button"
                     className={cn(
-                      "skill-icon inline-flex cursor-default items-center justify-center p-0.5",
-                      monoOnDark &&
-                        "dark:[&_img]:brightness-0 dark:[&_img]:invert dark:[&_svg]:brightness-0 dark:[&_svg]:invert",
+                      "skill-icon inline-flex size-[18px] cursor-default items-center justify-center",
+                      lightenInDark &&
+                        "dark:brightness-0 dark:invert",
                       iconClassName
                     )}
                     style={
                       {
-                        color: meta.color,
+                        "--skill-icon-color": meta.color,
                         "--skill-icon-dark": meta.darkColor ?? meta.color,
                       } as CSSProperties
                     }
                   >
-                    <Icon className="size-[18px] shrink-0" aria-hidden />
+                    <Icon className="size-[18px] max-h-[18px] max-w-[18px] shrink-0" aria-hidden />
                     <span className="sr-only">{name}</span>
                   </button>
                 </TooltipTrigger>

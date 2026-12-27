@@ -299,8 +299,12 @@
     @apply underline decoration-current/30 decoration-1 underline-offset-3 transition-colors hover:decoration-current;
 }
 
+.skill-icon {
+  color: var(--skill-icon-color, currentColor);
+}
+
 .dark .skill-icon {
-  color: var(--skill-icon-dark);
+  color: var(--skill-icon-dark, var(--skill-icon-color, currentColor));
 }
 
 /* ------------------------------------------------------------------ */

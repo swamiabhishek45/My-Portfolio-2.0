@@ -22,7 +22,7 @@ export function SkillBadge({
         className="skill-icon flex size-4 items-center justify-center text-base leading-none [&_img]:size-full [&_img]:object-contain"
         style={
           {
-            color: tech.color,
+            "--skill-icon-color": tech.color,
             "--skill-icon-dark": tech.darkColor ?? tech.color,
           } as CSSProperties
         }

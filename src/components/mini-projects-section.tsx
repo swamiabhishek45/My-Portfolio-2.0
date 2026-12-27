@@ -12,9 +12,7 @@ export function MiniProjectsSection({
 }: {
   projects: MiniProject[];
 }) {
-  const [openName, setOpenName] = useState<string | null>(
-    projects[0]?.name ?? null
-  );
+  const [openName, setOpenName] = useState<string | null>(null);
 
   if (projects.length === 0) {
     return null;
