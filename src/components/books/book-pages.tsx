@@ -34,9 +34,16 @@ export function BookPages({ book }: { book: Book }) {
             </p>
           </div>
 
-          <p className="font-sans text-[9px] leading-[1.5] text-stone-600">
-            &ldquo;{book.excerpt}&rdquo;
-          </p>
+          <div className="space-y-1.5">
+            <p className="font-sans text-[9px] leading-[1.5] text-stone-600">
+              &ldquo;{book.excerpt}&rdquo;
+            </p>
+            {book.link ? (
+              <p className="font-mono text-[8px] tracking-wide text-stone-500 uppercase">
+                {book.linkLabel ?? "Open"} ↗
+              </p>
+            ) : null}
+          </div>
         </div>
       </div>
     </>

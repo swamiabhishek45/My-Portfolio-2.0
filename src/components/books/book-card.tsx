@@ -59,6 +59,7 @@ export function BookCard({ book }: { book: Book }) {
           </p>
           <p className="truncate font-mono text-[9px] tracking-[0.08em] text-neutral-500 uppercase">
             {book.author} · {book.status}
+            {book.link ? ` · ${book.linkLabel ?? "Link"}` : ""}
           </p>
         </div>
 

@@ -45,6 +45,16 @@ export function MediaCard({
     setHovered(false);
   }, []);
 
+  const primaryWatchUrl = item.watch?.[0]?.url;
+
+  const handleActivate = useCallback(() => {
+    if (primaryWatchUrl) {
+      window.open(primaryWatchUrl, "_blank", "noopener,noreferrer");
+      return;
+    }
+    onActivate?.();
+  }, [onActivate, primaryWatchUrl]);
+
   return (
     <motion.article
       className={cn(
@@ -56,17 +66,21 @@ export function MediaCard({
       onPointerLeave={handlePointerLeave}
       onFocus={() => setFocused(true)}
       onBlur={() => setFocused(false)}
-      onClick={onActivate}
+      onClick={handleActivate}
       onKeyDown={(e) => {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
-          onActivate?.();
+          handleActivate();
         }
       }}
       tabIndex={0}
       role="button"
-      aria-pressed={isActive}
-      aria-label={`${item.title}, ${item.year}. ${creditLabel} ${item.director}`}
+      aria-pressed={!primaryWatchUrl ? isActive : undefined}
+      aria-label={
+        primaryWatchUrl
+          ? `${item.title}, ${item.year}. ${creditLabel} ${item.director}. Opens streaming link in a new tab`
+          : `${item.title}, ${item.year}. ${creditLabel} ${item.director}`
+      }
       whileHover={
         reduceMotion
           ? undefined

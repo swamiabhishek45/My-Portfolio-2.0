@@ -28,13 +28,6 @@ function ghRepo(repo: string): string {
 /** Curated from public GitHub repos (newest first). */
 export const miniProjects: MiniProject[] = [
   {
-    name: "Swarm cursors skill",
-    year: 2026,
-    description:
-      "Claude skill: a swarm of multiplayer cursors rebuilds your page live (effect by Joel Califa).",
-    github: ghRepo("swarm-cursors-skill"),
-  },
-  {
     name: "Android Control MCP Server",
     year: 2026,
     description:
@@ -89,18 +82,6 @@ export const miniProjects: MiniProject[] = [
     github: ghRepo("self-consistency-ai"),
   },
   {
-    name: "Customer support agent",
-    year: 2026,
-    description: "Agentic support workflow prototype for triage and grounded replies.",
-    github: ghRepo("customer-support-agent"),
-  },
-  {
-    name: "Auto Wiki",
-    year: 2026,
-    description: "Turns a codebase into browsable wiki-style documentation with AI.",
-    github: ghRepo("auto-wiki"),
-  },
-  {
     name: "SkillMatch AI",
     year: 2025,
     description:
@@ -108,37 +89,11 @@ export const miniProjects: MiniProject[] = [
     github: ghRepo("SkillMatch"),
   },
   {
-    name: "Dev Fest",
-    year: 2025,
-    description: "The hub for every DevFest—events, resources, and community for developers.",
-    github: ghRepo("dev-fest"),
-  },
-  {
-    name: "Christmas cheer app",
-    year: 2025,
-    description: "Seasonal mini app for sharing holiday messages and cheer.",
-    github: ghRepo("christmas-cheer-app"),
-  },
-  {
     name: "LiveDocs",
     year: 2024,
     description:
       "Real-time collaborative docs clone with Next.js, Liveblocks, and Tailwind CSS.",
     github: ghRepo("LiveDocs"),
-  },
-  {
-    name: "Netlink",
-    year: 2024,
-    description:
-      "Social platform built with Node.js, Express, MongoDB, and EJS.",
-    github: ghRepo("netlink-Social-Media-App"),
-  },
-  {
-    name: "Chat Bee",
-    year: 2023,
-    description:
-      "Real-time chat with React, Node, Socket.io, and MongoDB.",
-    github: ghRepo("Chat-Bee-Chat-App"),
   },
 ].filter((p) => {
   const repo = p.github.split("/").pop() ?? "";

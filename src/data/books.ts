@@ -17,6 +17,8 @@ export interface Book {
   accent: string;
   /** Optional URL opened in a new tab when the book is clicked. */
   link?: string;
+  /** Short label for the link chip (e.g. Goodreads, PDF). */
+  linkLabel?: string;
 }
 
 export const books: Book[] = [
@@ -33,6 +35,7 @@ export const books: Book[] = [
       "Serving models fast and cheap is its own discipline: batching, caching, quantization and the hardware underneath.",
     accent: "#16a34a",
     link: "https://drive.google.com/file/d/1S9xDrck3BgHUnLdft5fBDgzuREOQ3WuD/view?usp=sharing",
+    linkLabel: "PDF",
   },
   {
     slug: "steve-jobs",
@@ -46,6 +49,8 @@ export const books: Book[] = [
     excerpt:
       "The people who are crazy enough to think they can change the world are the ones who do.",
     accent: "#3f3f46",
+    link: "https://www.goodreads.com/book/show/11084145-steve-jobs",
+    linkLabel: "Goodreads",
   },
   {
     slug: "almanack-naval-ravikant",
@@ -59,6 +64,8 @@ export const books: Book[] = [
     excerpt:
       "Play long-term games with long-term people. All returns in life come from compound interest.",
     accent: "#52525b",
+    link: "https://www.navalmanack.com/",
+    linkLabel: "Read free",
   },
   {
     slug: "the-stranger",
@@ -72,6 +79,8 @@ export const books: Book[] = [
     excerpt:
       "I opened myself to the gentle indifference of the world, and found it so much like myself.",
     accent: "#18181b",
+    link: "https://www.goodreads.com/book/show/49552.The_Stranger",
+    linkLabel: "Goodreads",
   },
   // {
   //   slug: "red-rising",
@@ -98,6 +107,8 @@ export const books: Book[] = [
     excerpt:
       "Freedom is being disliked by other people. It is proof that you are living by your own principles.",
     accent: "#991b1b",
+    link: "https://www.goodreads.com/book/show/30458712-the-courage-to-be-disliked",
+    linkLabel: "Goodreads",
   },
   {
     slug: "meditations",
@@ -111,6 +122,8 @@ export const books: Book[] = [
     excerpt:
       "You have power over your mind, not outside events. Realize this, and you will find strength.",
     accent: "#1e3a5f",
+    link: "https://www.gutenberg.org/ebooks/2680",
+    linkLabel: "Gutenberg",
   },
   {
     slug: "crime-and-punishment",
@@ -124,6 +137,8 @@ export const books: Book[] = [
     excerpt:
       "Pain and suffering are always inevitable for a large intelligence and a deep heart.",
     accent: "#292524",
+    link: "https://www.gutenberg.org/ebooks/2554",
+    linkLabel: "Gutenberg",
   },
   // {
   //   slug: "the-rudest-book-ever",
@@ -150,6 +165,8 @@ export const books: Book[] = [
     excerpt:
       "One morning, when Gregor Samsa woke from troubled dreams, he found himself transformed in his bed into a horrible vermin.",
     accent: "#c2410c",
+    link: "https://www.gutenberg.org/ebooks/5200",
+    linkLabel: "Gutenberg",
   },
   // {
   //   slug: "designing-data-intensive-applications",
@@ -176,6 +193,8 @@ export const books: Book[] = [
     excerpt:
       "Agents are not just chatbots with tools—they are systems that perceive, reason, act, and learn in loops you can design and ship.",
     accent: "#2563eb",
+    link: "https://www.goodreads.com/book/show/213395737-principles-of-building-ai-agents",
+    linkLabel: "Goodreads",
   },
   {
     slug: "white-nights",
@@ -189,6 +208,8 @@ export const books: Book[] = [
     excerpt:
       "White Nights is a novel by Fyodor Dostoevsky, published in 1848. It is a story of love, loss, and redemption set in St. Petersburg during the 1840s.",
     accent: "#2563eb",
+    link: "https://www.gutenberg.org/ebooks/36034",
+    linkLabel: "Gutenberg",
   },
   // {
   //   slug: "system-design-interview",
